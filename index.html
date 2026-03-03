@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday Priyanshi Verma 💖</title>
+
+    <!-- Google Fonts (allowed external) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome (allowed external) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      referrerpolicy="no-referrer"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+    <meta name="theme-color" content="#160913" />
+  </head>
+
+  <body>
+    <!--
+      LOCAL ASSETS YOU MUST ADD (download any files you like and place exactly here):
+      1) Music:
+         - Create: assets/music/
+         - Put ONE soft romantic song mp3 named: soft-romantic.mp3
+         - Example: assets/music/soft-romantic.mp3
+         - If you want a different song name, edit the <source> below.
+
+      2) Photos:
+         - Create: assets/photos/
+         - Add images: 1.jpg, 2.jpg, 3.jpg ... 12.jpg (or more)
+         - Example: assets/photos/1.jpg
+
+      3) Videos:
+         - Create: assets/videos/
+         - Add videos: 1.mp4, 2.mp4
+         - Example: assets/videos/1.mp4
+
+      You wanted “tell me what to download and where to edit”.
+      Humans love instructions, so I put them where they belong: in the code.
+    -->
+
+    <!-- Ambient animations -->
+    <canvas id="petalsCanvas" aria-hidden="true"></canvas>
+    <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+    <!-- Background music -->
+    <audio id="bgm" preload="auto" loop>
+      <source src="assets/music/song.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- Surprise Modal -->
+    <div
+      id="surpriseModal"
+      class="modal modal--open"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+      <div class="modal__backdrop" data-close="true" aria-hidden="true"></div>
+      <div class="modal__card" role="document">
+        <div class="modal__badge"><i class="fa-solid fa-heart"></i></div>
+        <h2 id="modalTitle" class="modal__title">
+          Aaj meri jaan ka birthday hai 🎂
+        </h2>
+        <p class="modal__sub">
+          Priyanshi Verma ke liye ek dreamy surprise. Your <b>chidku</b> (aka
+          <b>blushing box 📦</b>) made this.
+        </p>
+        <div class="modal__actions">
+          <button
+            id="btnStartSurprise"
+            class="btn btn--primary"
+            aria-label="Start the Surprise"
+          >
+            Start the Surprise <i class="fa-solid fa-sparkles"></i>
+          </button>
+          <button id="btnNotNow" class="btn btn--ghost" aria-label="Not now">
+            Not now
+          </button>
+        </div>
+        <p class="modal__hint">
+          Tip: Use the nav to glide through sections. Smooth. Like your excuses
+          after missing her call.
+        </p>
+      </div>
+    </div>
+
+    <!-- Final Game Popup -->
+    <div
+      id="finalPopup"
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="finalTitle"
+    >
+      <div class="modal__backdrop" data-close="true" aria-hidden="true"></div>
+      <div class="modal__card modal__card--wide" role="document">
+        <div class="modal__badge modal__badge--gold">
+          <i class="fa-solid fa-crown"></i>
+        </div>
+        <h2 id="finalTitle" class="modal__title">
+          Happy Birthday Priyanshi Verma 💖
+        </h2>
+        <p class="modal__sub" id="finalText">I love you beyond words.</p>
+        <div class="modal__actions">
+          <button
+            id="btnFinalClose"
+            class="btn btn--primary"
+            aria-label="Close final popup"
+          >
+            Seal it with a kiss <i class="fa-solid fa-heart"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Nav -->
+    <header class="topbar" role="banner">
+      <div class="topbar__inner">
+        <a class="brand" href="#home" aria-label="Go to Home">
+          <span class="brand__dot" aria-hidden="true"></span>
+          <div class="brand__text">
+            <div class="brand__title">Happy Birthday Priyanshi 💖</div>
+            <div class="brand__sub">
+              from your <b>chidku</b> (aka blushing box 📦)
+            </div>
+          </div>
+        </a>
+
+        <button
+          id="navToggle"
+          class="navToggle"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <nav id="nav" class="nav" aria-label="Main navigation">
+          <a href="#home" class="nav__link">Home</a>
+          <a href="#kavita" class="nav__link">Kavita</a>
+          <a href="#timeline" class="nav__link">Timeline</a>
+          <a href="#gallery" class="nav__link">Gallery</a>
+          <a href="#videos" class="nav__link">Videos</a>
+          <a href="#secret" class="nav__link">Secret</a>
+          <a href="#blessings" class="nav__link">Blessings</a>
+          <a href="#game" class="nav__link">Game</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section id="home" class="section hero">
+        <div class="container hero__grid">
+          <div class="hero__left">
+            <p class="pill">
+              <i class="fa-solid fa-star"></i>
+              Dreamy. Cinematic. For <b>Priyanshi Verma</b>.
+            </p>
+
+            <h1 class="hero__title">
+              Happy Birthday<br />
+              <span class="hero__name">Priyanshi Verma 💖</span>
+            </h1>
+
+            <p class="hero__subtitle">
+              From your <b>chidku</b> (aka <b>blushing box 📦</b>) who still
+              can’t believe you call him <b>CCTV</b>… but okay, I’ll keep
+              watching your smile.
+            </p>
+
+            <div class="hero__typewrap" aria-live="polite">
+              <span class="hero__typeLabel">Tonight’s line:</span>
+              <span id="typewriter" class="hero__type"></span>
+              <span class="hero__cursor" aria-hidden="true"></span>
+            </div>
+
+            <div class="hero__actions">
+              <button
+                id="btnPlaySong"
+                class="btn btn--primary"
+                aria-label="Play our song"
+              >
+                Play our song 🎶 <i class="fa-solid fa-music"></i>
+              </button>
+              <button
+                id="btnUnlockScroll"
+                class="btn btn--soft"
+                aria-label="Unlock surprise and scroll to secret message"
+              >
+                Unlock Surprise 🔐 <i class="fa-solid fa-key"></i>
+              </button>
+            </div>
+
+            <div class="audioCard" aria-label="Audio controls">
+              <div class="audioCard__row">
+                <button
+                  id="btnAudioToggle"
+                  class="iconBtn"
+                  aria-label="Play or pause music"
+                >
+                  <i class="fa-solid fa-play"></i>
+                </button>
+                <div class="audioCard__meta">
+                  <div class="audioCard__title">Soft Romantic Song</div>
+                  <div class="audioCard__sub">
+                    assets/music/song.mp3
+                  </div>
+                </div>
+              </div>
+              <div class="audioCard__row">
+                <label class="range" aria-label="Volume">
+                  <span class="range__label"
+                    ><i class="fa-solid fa-volume-high"></i
+                  ></span>
+                  <input
+                    id="volume"
+                    type="range"
+                    min="0"
+                    max="1"
+                    step="0.01"
+                    value="0.6"
+                    aria-label="Volume slider"
+                  />
+                </label>
+              </div>
+            </div>
+
+            <div class="hero__mini">
+              <div class="miniCard">
+                <div class="miniCard__top">
+                  <i class="fa-solid fa-hourglass-half"></i>
+                  <span>Countdown to next birthday</span>
+                </div>
+                <div
+                  id="countdown"
+                  class="countdown"
+                  aria-label="Countdown timer"
+                >
+                  <div class="countdown__item">
+                    <span id="cdDays">--</span><small>Days</small>
+                  </div>
+                  <div class="countdown__item">
+                    <span id="cdHours">--</span><small>Hours</small>
+                  </div>
+                  <div class="countdown__item">
+                    <span id="cdMins">--</span><small>Mins</small>
+                  </div>
+                  <div class="countdown__item">
+                    <span id="cdSecs">--</span><small>Secs</small>
+                  </div>
+                </div>
+              </div>
+
+              <div class="miniCard">
+                <div class="miniCard__top">
+                  <i class="fa-solid fa-gauge-high"></i>
+                  <span>Love Meter</span>
+                </div>
+                <input
+                  id="loveMeter"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="82"
+                  aria-label="Love meter slider"
+                />
+                <div
+                  id="loveMeterText"
+                  class="miniCard__text"
+                  aria-live="polite"
+                >
+                  Loading love…
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__right">
+            <div class="portraitCard" aria-label="Romantic card">
+              <div class="portraitCard__glow" aria-hidden="true"></div>
+              <div class="portraitCard__content">
+                <div class="portraitCard__title">
+                  For my jaan, my buggu, my rasmalai, my sweetheart
+                </div>
+                <p class="portraitCard__para">
+                  This page is a small universe where every scroll is a whisper,
+                  every sparkle is a memory, and every heart is me choosing you
+                  again.
+                </p>
+                <div class="portraitCard__chips" aria-label="Nicknames">
+                  <span class="chip">jaan</span>
+                  <span class="chip">buggu</span>
+                  <span class="chip">rasmalai</span>
+                  <span class="chip">sweetheart</span>
+                </div>
+                <div class="portraitCard__seal">
+                  <i class="fa-solid fa-ring"></i>
+                  <span>Promise: Always us.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="floatingTips" aria-label="Quick tips">
+              <div class="tip">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>Tap hearts in the timeline. It reacts.</span>
+              </div>
+              <div class="tip">
+                <i class="fa-solid fa-images"></i>
+                <span>Gallery has filters + Polaroid mode.</span>
+              </div>
+              <div class="tip">
+                <i class="fa-solid fa-gamepad"></i>
+                <span>Game: catch hearts, avoid bombs.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KAVITA -->
+      <section id="kavita" class="section">
+        <div class="container">
+          <div class="sectionHead">
+            <h2 class="h2">Hindi Kavita 🫶</h2>
+            <p class="muted">
+              Romantic, man-written vibe. Slightly dramatic. Because long
+              distance makes humans poetic and sleepy.
+            </p>
+          </div>
+
+          <div class="grid2">
+            <article class="poemCard">
+              <div class="poemCard__top">
+                <i class="fa-solid fa-pen-nib"></i>
+                <span>Birthday + Love (Hinglish, rhyming)</span>
+              </div>
+              <div class="poem">
+                <p>
+                  Aaj meri <b>jaan</b> ka din hai, chamke saari raat,<br />
+                  <b>Buggu</b> teri hansi se, roshan meri baat.<br />
+                  <b>Rasmalai</b> si meethi tu, sukoon ka ek swaad,<br />
+                  <b>Sweetheart</b> tu hi toh hai, mere dil ki aawaaz.<br />
+                  Candle jaisi pyaari tu, wish meri yahi,<br />
+                  Har pal tu muskuraaye, kabhi aankh na bheegi.<br />
+                  Teri har jeet pe, main hoon tera saath,<br />
+                  Happy Birthday Priyanshi, tu hi meri baat. 💖
+                </p>
+              </div>
+            </article>
+
+            <article class="poemCard">
+              <div class="poemCard__top">
+                <i class="fa-solid fa-feather-pointed"></i>
+                <span>Long Distance (Hindi, heartfelt)</span>
+              </div>
+              <div class="poem">
+                <p>
+                  तेरे बिना ये शहर, बस इक पता सा लगता है,<br />
+हर रास्ता भी मुझको, अधूरा-सा लगता है।<br />
+हर खिड़की के परदे में, तेरा ही चेहरा दिखता है,<br />
+हर चाँद की रोशनी में, तेरा ही साया लिखता है।<br />
+मैं हँसी छुपा लेता हूँ, पर रात बता देती है,<br />
+याद तेरी <b>जान</b> बनकर, साँसों में उतर जाती है।<br />
+<b>बुग्गू</b>, ये दूरी भी कभी, मौसम-सी सताती है,<br />
+पर तेरी आवाज़ फिर से, मेरी धड़कन जगाती है।<br />
+<b>रसमलाई</b> सी बातें तेरी, दिल को मीठा कर जाती हैं,<br />
+और <b>स्वीटहार्ट</b>, तेरी कमी, आँखों को भीगा जाती है।<br />
+एक दिन ये फासले भी, थककर टूट जाएंगे,<br />
+हम एक ही छत के नीचे, सारी दुनिया भूल जाएंगे। 🥺💞
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TIMELINE -->
+      <section id="timeline" class="section section--tint">
+        <div class="container">
+          <div class="sectionHead">
+            <h2 class="h2">Memory Timeline / Love Story</h2>
+            <p class="muted">
+              6 milestones. Each one has a heart reaction. Because we’re
+              romantic, not efficient.
+            </p>
+          </div>
+
+          <div class="timeline" role="list">
+            <article class="tItem" role="listitem">
+              <div class="tIcon"><i class="fa-solid fa-bolt"></i></div>
+              <div class="tBody">
+                <h3>The day we met</h3>
+                <p>
+                  Jaan yaad hoga tumhe pen jo tumne utha kr diya tha <br>but vo din mere liye sabse jada khas hai.
+                </p>
+                <button
+                  class="btn btn--tiny heartBtn"
+                  aria-label="React with hearts"
+                >
+                  <i class="fa-solid fa-heart"></i> Heart reaction
+                </button>
+              </div>
+            </article>
+
+            <article class="tItem" role="listitem">
+              <div class="tIcon"><i class="fa-solid fa-phone"></i></div>
+              <div class="tBody">
+                <h3>Your approval</h3>
+                <p>
+                  <b>jaan</b> kaise pehle ham dost the fir achanak <br>30 Nov and we had started a new journey.
+                </p>
+                <button
+                  class="btn btn--tiny heartBtn"
+                  aria-label="React with hearts"
+                >
+                  <i class="fa-solid fa-heart"></i> Heart reaction
+                </button>
+              </div>
+            </article>
+
+            <article class="tItem" role="listitem">
+              <div class="tIcon"><i class="fa-solid fa-fire"></i></div>
+              <div class="tBody">
+                <h3>My Imaginations</h3>
+                <p>
+                  Priyanshi meri jitni imagination thi sirf tumhare liye jaan.
+                </p>
+                <button
+                  class="btn btn--tiny heartBtn"
+                  aria-label="React with hearts"
+                >
+                  <i class="fa-solid fa-heart"></i> Heart reaction
+                </button>
+              </div>
+            </article>
+
+            <article class="tItem" role="listitem">
+              <div class="tIcon">
+                <i class="fa-solid fa-face-laugh-beam"></i>
+              </div>
+              <div class="tBody">
+                <h3>School lyf</h3>
+                <p>
+                  Achhe se yaad vo corridor, vo physics lab,<br> stairs, khidki, darvaja, ground, classrooms.
+                </p>
+                <button
+                  class="btn btn--tiny heartBtn"
+                  aria-label="React with hearts"
+                >
+                  <i class="fa-solid fa-heart"></i> Heart reaction
+                </button>
+              </div>
+            </article>
+
+            <article class="tItem" role="listitem">
+              <div class="tIcon"><i class="fa-solid fa-ring"></i></div>
+              <div class="tBody">
+                <h3>Judai</h3>
+                <p>
+                  Meri glti ki sja tumne bhukti h jaan ye chij kbhi nahi bhul sakta <br>mere liye meri priyanshi sabse best hai
+                </p>
+                <button
+                  class="btn btn--tiny heartBtn"
+                  aria-label="React with hearts"
+                >
+                  <i class="fa-solid fa-heart"></i> Heart reaction
+                </button>
+              </div>
+            </article>
+
+            <article class="tItem" role="listitem">
+              <div class="tIcon"><i class="fa-solid fa-cake-candles"></i></div>
+              <div class="tBody">
+                <h3>Today: your birthday</h3>
+                <p>
+                  Priyanshi, my <b>buggu</b>, my <b>rasmalai</b>, my
+                  <b>sweetheart</b>. Today is yours. Always.
+                </p>
+                <button
+                  class="btn btn--tiny heartBtn"
+                  aria-label="React with hearts"
+                >
+                  <i class="fa-solid fa-heart"></i> Heart reaction
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- GALLERY -->
+      <section id="gallery" class="section">
+        <div class="container">
+          <div class="sectionHead">
+            <h2 class="h2">Gallery</h2>
+            <p class="muted">
+              Masonry grid, lightbox, keyboard navigation, filters, and Polaroid
+              mode. Overkill? Yes. Worth it? Also yes.
+            </p>
+          </div>
+
+          <div class="galleryControls">
+            <div class="filters" role="tablist" aria-label="Gallery filter">
+              <button
+                class="filterBtn is-active"
+                data-filter="all"
+                role="tab"
+                aria-selected="true"
+              >
+                All
+              </button>
+              <button
+                class="filterBtn"
+                data-filter="cute"
+                role="tab"
+                aria-selected="false"
+              >
+                Cute
+              </button>
+              <button
+                class="filterBtn"
+                data-filter="memories"
+                role="tab"
+                aria-selected="false"
+              >
+                Memories
+              </button>
+              <button
+                class="filterBtn"
+                data-filter="aesthetic"
+                role="tab"
+                aria-selected="false"
+              >
+                Aesthetic
+              </button>
+              <button
+                class="filterBtn"
+                data-filter="us"
+                role="tab"
+                aria-selected="false"
+              >
+                Us
+              </button>
+            </div>
+
+            <label class="toggle" aria-label="Polaroid mode toggle">
+              <input id="polaroidToggle" type="checkbox" />
+              <span class="toggle__ui" aria-hidden="true"></span>
+              <span class="toggle__text">Polaroid mode</span>
+            </label>
+          </div>
+
+          <div id="masonry" class="masonry" aria-label="Photo gallery">
+            <!-- Add/replace images with your own in assets/photos/ -->
+            <figure
+              class="shot"
+              data-category="us"
+              data-caption="Buggu’s cutest moment"
+            >
+              <img
+                src="assets/photos/1.jpg"
+                alt="Gallery photo 1"
+                loading="lazy"
+              />
+              <figcaption>Buggu’s cutest moment</figcaption>
+            </figure>
+            <figure
+              class="shot"
+              data-category="us"
+              data-caption="The day felt lighter"
+            >
+              <img
+                src="assets/photos/2.jpg"
+                alt="Gallery photo 2"
+                loading="lazy"
+              />
+              <figcaption>The day felt lighter</figcaption>
+            </figure>
+            <figure
+              class="shot"
+              data-category="us"
+              data-caption="Golden hour vibes"
+            >
+              <img
+                src="assets/photos/3.jpg"
+                alt="Gallery photo 3"
+                loading="lazy"
+              />
+              <figcaption>Golden hour vibes</figcaption>
+            </figure>
+            <figure
+              class="shot"
+              data-category="us"
+              data-caption="Us, quietly loud"
+            >
+              <img
+                src="assets/photos/4.jpg"
+                alt="Gallery photo 4"
+                loading="lazy"
+              />
+              <figcaption>Us, quietly loud</figcaption>
+            </figure>
+            <figure
+              class="shot"
+              data-category="memories"
+              data-caption="A memory I replay"
+            >
+              <img
+                src="assets/photos/5.jpg"
+                alt="Gallery photo 5"
+                loading="lazy"
+              />
+              <figcaption>A memory I replay</figcaption>
+            </figure>
+            <figure
+              class="shot"
+              data-category="aesthetic"
+              data-caption="Sweetheart energy"
+            >
+              <img
+                src="assets/photos/6.jpg"
+                alt="Gallery photo 6"
+                loading="cute"
+              />
+              <figcaption>Cinema frame</figcaption>
+            </figure>
+            <figure
+              class="shot"
+              data-category="us"
+              data-caption="Soft like rasmalai"
+            >
+              <img
+                src="assets/photos/7.jpg"
+                alt="Gallery photo 7"
+                loading="lazy"
+              />
+              <figcaption>Soft like rasmalai</figcaption>
+            </figure>
+            <figure
+              class="shot"
+              data-category="cute"
+              data-caption="My favorite chapter"
+            >
+              <img
+                src="assets/photos/8.jpg"
+                alt="Gallery photo 8"
+                loading="lazy"
+              />
+              <figcaption>My favorite chapter</figcaption>
+            </figure>
+            <figure
+              class="shot"
+              data-category="memories"
+              data-caption="A laugh I keep"
+            >
+              <img
+                src="assets/photos/9.jpg"
+                alt="Gallery photo 9"
+                loading="lazy"
+              />
+              <figcaption>A laugh I keep</figcaption>
+            </figure>
+            <figure
+              class="shot"
+              data-category="aesthetic"
+              data-caption="Cinema frame"
+            >
+              <img
+                src="assets/photos/10.jpg"
+                alt="Gallery photo 10"
+                loading="lazy"
+              />
+              <figcaption>Sweetheart Energy</figcaption>
+            </figure>
+            <figure
+              class="shot"
+              data-category="cute"
+              data-caption="Jaan being jaan"
+            >
+              <img
+                src="assets/photos/11.jpg"
+                alt="Gallery photo 11"
+                loading="lazy"
+              />
+              <figcaption>Jaan being jaan</figcaption>
+            </figure>
+            <figure class="shot" data-category="memories" data-caption="Forever mood">
+              <img
+                src="assets/photos/12.jpg"
+                alt="Gallery photo 12"
+                loading="lazy"
+              />
+              <figcaption>Forever mood</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Lightbox -->
+        <div
+          id="lightbox"
+          class="lightbox"
+          aria-hidden="true"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Image viewer"
+        >
+          <div
+            class="lightbox__backdrop"
+            data-close="true"
+            aria-hidden="true"
+          ></div>
+          <div class="lightbox__panel" role="document">
+            <button
+              class="iconBtn lightbox__close"
+              data-close="true"
+              aria-label="Close image viewer"
+            >
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+            <button
+              class="iconBtn lightbox__nav lightbox__nav--prev"
+              id="lbPrev"
+              aria-label="Previous image"
+            >
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <img
+              id="lbImg"
+              class="lightbox__img"
+              alt="Selected gallery image"
+            />
+            <button
+              class="iconBtn lightbox__nav lightbox__nav--next"
+              id="lbNext"
+              aria-label="Next image"
+            >
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+            <div class="lightbox__cap">
+              <span id="lbCap"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIDEOS -->
+      <section id="videos" class="section section--tint">
+        <div class="container">
+          <div class="sectionHead">
+            <h2 class="h2">Videos for you 🎥</h2>
+            <p class="muted">
+              Two video cards with fullscreen buttons and Love Cinema Mode.
+            </p>
+          </div>
+
+          <div class="videoTop">
+            <label class="toggle" aria-label="Love cinema mode toggle">
+              <input id="cinemaToggle" type="checkbox" />
+              <span class="toggle__ui" aria-hidden="true"></span>
+              <span class="toggle__text">Love Cinema Mode</span>
+            </label>
+          </div>
+
+          <div class="grid2">
+            <article class="videoCard">
+              <div class="videoCard__head">
+                <h3>For my jaan</h3>
+                <p class="muted">A small clip, a big feeling.</p>
+              </div>
+              <video
+                class="v"
+                controls
+                preload="metadata"
+                src="assets/videos/1.mp4"
+                aria-label="Video 1"
+              ></video>
+              <div class="videoCard__actions">
+                <button
+                  class="btn btn--soft fullscreenBtn"
+                  aria-label="Fullscreen video 1"
+                >
+                  Full screen <i class="fa-solid fa-expand"></i>
+                </button>
+              </div>
+            </article>
+
+            <article class="videoCard">
+              <div class="videoCard__head">
+                <h3>For my buggu</h3>
+                <p class="muted">Because distance can’t delete us.</p>
+              </div>
+              <video
+                class="v"
+                controls
+                preload="metadata"
+                src="assets/videos/2.mp4"
+                aria-label="Video 2"
+              ></video>
+              <div class="videoCard__actions">
+                <button
+                  class="btn btn--soft fullscreenBtn"
+                  aria-label="Fullscreen video 2"
+                >
+                  Full screen <i class="fa-solid fa-expand"></i>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECRET -->
+      <section id="secret" class="section">
+        <div class="container">
+          <div class="sectionHead">
+            <h2 class="h2">Secret Message 🔐</h2>
+            <p class="muted">
+              Passcode is <b>rasmalai</b>. Don’t pretend you forgot. I’ll know.
+              (CCTV allegations continue.)
+            </p>
+          </div>
+
+          <div class="secretBox" aria-label="Secret message box">
+            <div class="secretBox__lock">
+              <div class="lockBadge" aria-hidden="true">
+                <i class="fa-solid fa-lock"></i>
+              </div>
+              <div class="secretBox__copy">
+                <h3>Enter passcode to unlock</h3>
+                <p class="muted">Hint: it’s literally “rasmalai”</p>
+              </div>
+            </div>
+
+            <form id="secretForm" class="secretForm" aria-label="Passcode form">
+              <input
+                id="passcode"
+                type="password"
+                inputmode="text"
+                autocomplete="off"
+                placeholder="Type passcode…"
+                aria-label="Passcode input"
+                required
+              />
+              <button
+                class="btn btn--primary"
+                type="submit"
+                aria-label="Unlock secret message"
+              >
+                Unlock <i class="fa-solid fa-key"></i>
+              </button>
+            </form>
+
+            <div id="secretMsg" class="secretMsg hidden" aria-live="polite">
+              <h3>Priyanshi Verma, my jaan…</h3>
+              <p>
+                Jaan, today is your day and I want you to feel it in your
+                bones.<br />
+                Buggu, you’re the soft place my mind runs to when life gets
+                loud.<br />
+                Rasmalai, you’re sweetness without effort, comfort without
+                conditions.<br />
+                Sweetheart, I don’t love you in parts. I love you in full, even
+                from far away.<br />
+                I miss you in small moments: a song, a streetlight, a quiet
+                evening cup of chai.<br />
+                I’m proud of you, not just for what you achieve, but for how you
+                keep your heart kind.<br />
+                If you ever feel alone, remember: my love is stubborn. It
+                stays.<br />
+                I want to build a future where your smile is the first thing I
+                see every day.<br />
+                And yes, you calling me <b>CCTV</b> is unfair… but I’ll still
+                watch over you, always. 😌💞<br />
+                Happy Birthday, Priyanshi Verma. Come closer to me, even if it’s
+                just in thoughts tonight.<br />
+                Love, your chidku… your blushing box… your always.
+              </p>
+            </div>
+
+            <div
+              id="secretError"
+              class="secretError hidden"
+              role="status"
+              aria-live="polite"
+            ></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BLESSINGS -->
+      <section id="blessings" class="section section--tint">
+        <div class="container">
+          <div class="sectionHead">
+            <h2 class="h2">Blessings for you ✨</h2>
+            <p class="muted">
+              10 blessing cards + shuffle button. Because prayers look good in
+              cards too.
+            </p>
+          </div>
+
+          <div class="blessTop">
+            <button
+              id="shuffleBlessings"
+              class="btn btn--soft"
+              aria-label="Shuffle blessings"
+            >
+              Shuffle blessings <i class="fa-solid fa-shuffle"></i>
+            </button>
+          </div>
+
+          <div id="blessGrid" class="blessGrid" aria-label="Blessings grid">
+            <!-- Filled by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- GAME -->
+      <section id="game" class="section">
+        <div class="container">
+          <div class="sectionHead">
+            <h2 class="h2">Catch the Hearts for Buggu 💘</h2>
+            <p class="muted">
+              Move the basket, catch hearts, avoid bombs. Keyboard + mobile
+              buttons. At 50 score: final popup.
+            </p>
+          </div>
+
+          <div class="gameWrap" aria-label="Mini game">
+            <div class="gameHud">
+              <div class="hudPill">
+                <i class="fa-solid fa-heart"></i> Score: <b id="score">0</b>
+              </div>
+              <div class="hudPill">
+                <i class="fa-solid fa-bomb"></i> Hits: <b id="hits">0</b>
+              </div>
+              <div class="hudPill">
+                <i class="fa-solid fa-message"></i>
+                <span id="gameMsg">Catch hearts for buggu 💖</span>
+              </div>
+            </div>
+
+            <canvas
+              id="gameCanvas"
+              width="900"
+              height="520"
+              aria-label="Game canvas"
+            ></canvas>
+
+            <div class="gameControls" aria-label="Mobile game controls">
+              <button id="btnLeft" class="btn btn--soft" aria-label="Move left">
+                <i class="fa-solid fa-arrow-left"></i>
+              </button>
+              <button
+                id="btnStartGame"
+                class="btn btn--primary"
+                aria-label="Start game"
+              >
+                Start / Restart <i class="fa-solid fa-play"></i>
+              </button>
+              <button
+                id="btnRight"
+                class="btn btn--soft"
+                aria-label="Move right"
+              >
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+        <div class="container footer__inner">
+          <p>Made with love by your chidku 💖</p>
+      </footer>
+    </main>
+
+    <div
+      id="toast"
+      class="toast"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
